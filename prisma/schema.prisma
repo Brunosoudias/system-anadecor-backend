@@ -5,13 +5,19 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
 }
 
 model users {
   id         Int      @id @default(autoincrement())
+  uuid       String   @unique @default(uuid()) @db.Uuid
   full_name  String
   email      String   @unique
   password   String
+  role       UserRole @default(USER)
   created_at DateTime @default(now())
 }

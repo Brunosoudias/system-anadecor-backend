@@ -12,9 +12,7 @@ export class AuthController {
   }
 
   @Post('login')
-  login(@Body() body: {email: string, password: string}){
-    console.log('Responsata do controler', body);
-    
+  login(@Body() body: { email: string; password: string }) {
     return this.authService.login(body);
   }
 }
